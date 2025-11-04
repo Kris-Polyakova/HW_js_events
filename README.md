@@ -1,0 +1,1 @@
+![CI](https://github.com/Kris-Polyakova/HW_js_dom/actions/workflows/web.yml/badge.svg)
