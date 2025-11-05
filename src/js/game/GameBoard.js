@@ -8,8 +8,18 @@ export class GameBoard {
     this.image.className = "game-image";
   }
 
+  createBoard() {
+    for (let elementId = 0; elementId < 16; elementId++) {
+      const square = document.createElement("div");
+      square.id = elementId;
+      square.className = "square";
+      this._element.append(square);
+    }
+    this.activate(this.getNewId(8));
+  }
+
   getNewId(squareId) {
-    let newId = Math.floor(Math.random() * 15);
+    let newId = Math.floor(Math.random() * 16);
     if (newId != squareId) {
       return newId;
     } else {
@@ -17,12 +27,8 @@ export class GameBoard {
     }
   }
 
-  start() {
-    this.activate(this.getNewId(8));
-  }
-
   activate(squareId) {
-    this._element.children[squareId].appendChild(this.image);
+    this._element.children[squareId].append(this.image);
     this._element.children[squareId].classList.add("square-active");
   }
 

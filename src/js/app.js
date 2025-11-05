@@ -4,7 +4,7 @@ import { GameBoard } from "./game/GameBoard";
 
 const gameBoard = new GameBoard(document.querySelector(".game-board"));
 
-gameBoard.start();
+gameBoard.createBoard();
 
 setInterval(() => {
   gameBoard.updateBoard();
