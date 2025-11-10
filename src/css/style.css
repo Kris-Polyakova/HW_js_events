@@ -10,6 +10,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 20px;
 }
 
 .game-board {
@@ -26,14 +27,89 @@ body {
 }
 
 .square {
-    width: calc(25% - 20px);
-    height: calc(25% - 20px);
+    width: calc(25% - 15px);
+    height: calc(25% - 15px);
     border: 2px solid gray;
     border-radius: 10px;
     background-color: white;
+    box-sizing: border-box;
+}
+
+.square-active:hover {
+    cursor: url('/src/img/hammer.svg') 4 4, auto;
+}
+
+.square-active:active {
+    background-image: url('/src/img/goblin_die.png');
+    border: 2px solid green;
+}
+
+.square-active:active > .game-image {
+    display: none;
+}
+
+
+.square-active {
+    border: 2px solid red;
+}
+
+.counter-container {
+    width: 600px;
+    border: 2px solid gray;
+    background-color: aliceblue;
+    border-radius: 20px;
+    padding: 20px;
+    gap: 20px;
+    box-sizing: border-box;
+    display: flex;
+}
+
+.success-container, .fail-container {
+    width: 50%;
+    border: 2px solid gray;
+    border-radius: 10px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 10px;
+    gap: 10px;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+.end-board, .start-board {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.end-board-items {
+    width: 100%;
+    height: 25%;
+    border: 2px solid gray;
+    border-radius: 10px;
+    background-color: white;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.start-game-btn {
+    width: 50%;
+    height: 10%;
+    border: 2px solid gray;
+    border-radius: 10px;
+    background-color: white;
+    box-sizing: border-box;
+    justify-self: center;
+    align-self: center;
     cursor: pointer;
 }
 
-.square-active {
+.start-game-btn:hover {
     border: 2px solid red;
 }

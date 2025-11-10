@@ -1,11 +1,6 @@
 // TODO: write code here
 
-import { GameBoard } from "./game/GameBoard";
+import { Game } from "./game/Game";
 
-const gameBoard = new GameBoard(document.querySelector(".game-board"));
-
-gameBoard.createBoard();
-
-setInterval(() => {
-  gameBoard.updateBoard();
-}, 1000);
+const game = new Game();
+game.init();
