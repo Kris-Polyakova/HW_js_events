@@ -1,24 +1,23 @@
 import goblinImage from "../../img/goblin.png";
 
 export class GameBoard {
-  constructor(element) {
+  constructor(element, boardSizeSquared) {
     this._element = element;
+    this.boardSizeSquared = boardSizeSquared;
     this.image = document.createElement("img");
     this.image.src = goblinImage;
     this.image.className = "game-image";
     this.onCellClick = null;
-
     this.endContainer = document.createElement("div");
     this.endTitle = document.createElement("h1");
     this.startBtn = document.createElement("button");
     this.startBtnText = document.createElement("h2");
-
     this._boardClickHandler = this.handleBoardClick.bind(this);
   }
 
   createBoard() {
-    this.hideStarBoard();
-    for (let elementId = 0; elementId < 16; elementId++) {
+    this.hideStartBoard();
+    for (let elementId = 0; elementId < this.boardSizeSquared; elementId++) {
       const square = document.createElement("div");
       square.className = "square";
       square.dataset.id = elementId;
@@ -50,6 +49,7 @@ export class GameBoard {
     const square = this._element.querySelector(`[data-id="${position}"]`);
 
     if (!square) {
+      console.error("Game board element not found!");
       return;
     }
 
@@ -66,7 +66,10 @@ export class GameBoard {
   }
 
   deleteBoard() {
-    for (let element of this._element.querySelectorAll(".square")) {
+    const allElements = this._element.querySelectorAll(".square");
+    if (!allElements) return;
+
+    for (let element of allElements) {
       element.remove();
     }
   }
@@ -105,7 +108,7 @@ export class GameBoard {
     this._element.append(this.startBtn);
   }
 
-  hideStarBoard() {
+  hideStartBoard() {
     this._element.classList.remove("start-board");
     this.endContainer.remove();
     this.startBtn.remove();
@@ -115,7 +118,7 @@ export class GameBoard {
     this._element.removeEventListener("click", this._boardClickHandler);
     this.deleteBoard();
     this.hideEndBoard();
-    this.hideStarBoard();
+    this.hideStartBoard();
     this.hideGoblin();
   }
 }

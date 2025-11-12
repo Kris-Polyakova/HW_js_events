@@ -1,24 +1,44 @@
 import { GameBoard } from "./GameBoard";
 
 export class Game {
-  constructor() {
+  constructor(
+    boardSize = 4,
+    roundDuration = 1000,
+    requiredSuccessCount = 100,
+    requiredFailCount = 5,
+  ) {
     this.successCount = 0;
-    this.requiredSuccessCount = 100;
+    this.requiredSuccessCount = requiredSuccessCount;
     this.failCount = 0;
-    this.requiredFailCount = 5;
+    this.requiredFailCount = requiredFailCount;
     this.currentPosition = null;
     this.roundTimer = null;
-    this.roundDuration = 1000;
+    this.roundDuration = roundDuration;
+    this.boardSize = boardSize;
+    this.boardSizeSquared = Math.pow(boardSize, 2);
 
-    this.board = new GameBoard(document.querySelector(".game-board"));
+    const boardElement = document.querySelector(".game-board");
+    if (!boardElement) {
+      console.error("Game board element not found!");
+      return;
+    }
+
+    this.board = new GameBoard(boardElement, this.boardSizeSquared);
     this.board.onCellClick = this.handleCellClick.bind(this);
 
     this.board.startBtn.addEventListener("click", () => {
       this.restart();
     });
 
-    this.successCounter = document.querySelector(".counter-success");
-    this.failCounter = document.querySelector(".counter-fail");
+    const successCounter = document.querySelector(".counter-success");
+    const failCounter = document.querySelector(".counter-fail");
+    this.successCounter = successCounter;
+    this.failCounter = failCounter;
+
+    if (!successCounter || !failCounter) {
+      console.error("Counter element not found!");
+      return;
+    }
   }
 
   init() {
@@ -36,7 +56,7 @@ export class Game {
   }
 
   start() {
-    this.board.hideStarBoard();
+    this.board.hideStartBoard();
     this.board.createBoard();
     this.startRound();
   }
@@ -73,12 +93,6 @@ export class Game {
     } else {
       this.handleFail("wrong_click");
     }
-
-    if (this.successCount === this.requiredSuccessCount) {
-      this.win();
-    } else {
-      this.startRound();
-    }
   }
 
   handleMiss() {
@@ -88,6 +102,12 @@ export class Game {
   handleSuccess() {
     this.successCount++;
     this.successCounter.textContent = this.successCount;
+
+    if (this.successCount === this.requiredSuccessCount) {
+      this.win();
+    } else {
+      this.startRound();
+    }
   }
 
   handleFail() {
